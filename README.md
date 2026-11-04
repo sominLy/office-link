@@ -9,6 +9,8 @@ SK하이닉스 AI 해커톤 2026 2차 예선(Cofa-Probe + Codex)을 위한 **응
 git clone --depth 1 -b claude/hynix-kit https://github.com/sominLy/office-link ~/hynix-kit && bash ~/hynix-kit/install.sh
 ```
 
+> 🧹 **10/31 후기: 작업 폴더가 홈(`~`)이고 홈이 곧 제출 폴더였다.** `pwd`가 홈이면 키트가 제출물에 섞인다. 설치 직후 git에서 빼 두고(`printf 'hynix-kit/\n.agents/\n.hynix-clock.json\n' >> ~/.git/info/exclude`), **"제출물 확정" 전에 터미널에서 지운다: `rm -rf ~/hynix-kit ~/.agents/skills/hx-* ~/.hynix-clock.json`** (지우기 전에 Codex에게 키트 파일을 참조하는 코드가 없는지 확인).
+
 > ⚠️ **Codex 입력창이 아니라 일반 터미널**에, 저장소 이름이 아니라 **전체 https 주소 그대로** 붙여 넣는다. (10/31 시험에서 Codex에게 "깃허브 이름"만 주고 가져오라고 했다가 못 읽은 사례가 있었다. Codex 샌드박스는 네트워크가 막혀 있을 수 있다.)
 
 그다음 `codex`를 **새로** 시작하고(스킬은 시작할 때만 읽힘) 첫 요청문을 그대로 붙여 넣는다.
