@@ -1,8 +1,16 @@
-node_modules/
-dist/
-.env
+# Python 캐시·가상환경
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# 편집기·OS
 .DS_Store
-*.tsbuildinfo
-.supabase-db-password.txt
-.vercel
-.omc/
+*.swp
+*~
+
+# 연습(practice) 중 만든 노트·스킬 복사본 — 키트 저장소에 섞지 않음
+practice/**/PLAN.md
+practice/**/DECISIONS.md
+practice/**/.agents/
