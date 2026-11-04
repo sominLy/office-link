@@ -6,7 +6,7 @@ SK하이닉스 AI 해커톤 2026 2차 예선(Cofa-Probe + Codex)을 위한 **응
 ## 설치 (한 줄)
 
 ```bash
-git clone --depth 1 -b hynix-kit https://github.com/sominLy/office-link ~/hynix-kit && bash ~/hynix-kit/install.sh
+git clone --depth 1 -b claude/hynix-kit https://github.com/sominLy/office-link ~/hynix-kit && bash ~/hynix-kit/install.sh
 ```
 
 > ⚠️ **Codex 입력창이 아니라 일반 터미널**에, 저장소 이름이 아니라 **전체 https 주소 그대로** 붙여 넣는다. (10/31 시험에서 Codex에게 "깃허브 이름"만 주고 가져오라고 했다가 못 읽은 사례가 있었다. Codex 샌드박스는 네트워크가 막혀 있을 수 있다.)

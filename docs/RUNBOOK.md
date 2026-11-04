@@ -6,7 +6,7 @@
 미리 복사해 둘 두 줄:
 
 ```text
-git clone --depth 1 -b hynix-kit https://github.com/sominLy/office-link ~/hynix-kit && bash ~/hynix-kit/install.sh
+git clone --depth 1 -b claude/hynix-kit https://github.com/sominLy/office-link ~/hynix-kit && bash ~/hynix-kit/install.sh
 ```
 
 ```text
@@ -19,7 +19,7 @@ git clone --depth 1 -b hynix-kit https://github.com/sominLy/office-link ~/hynix-
 
 시험이 오늘(11/4) 저녁이다. 시간이 없으면 ★만 한다.
 
-- [ ] ★ 키트 저장소가 **공개(Public)** 인지 확인. 로그아웃 상태(시크릿 창)에서 `https://github.com/sominLy/office-link/tree/hynix-kit` 이 열려야 한다.
+- [ ] ★ 키트 저장소가 **공개(Public)** 인지 확인. 로그아웃 상태(시크릿 창)에서 `https://github.com/sominLy/office-link/tree/claude/hynix-kit` 이 열려야 한다.
 - [ ] ★ 위 두 줄(한 줄 설치, 첫 요청문)을 메모장에 복사해 둔다. 붙여넣기가 막힐 수도 있으니 한 번 소리 내어 읽어 둔다.
 - [ ] ★ `PROMPTS.md`, `ESSAY_PREP.md` 훑기 (10분). ESSAY_PREP의 "재료표"와 "답 틀"은 외워 둔다.
 - [ ] (선택, 15분) 로컬에 Codex CLI가 있으면 설치 리허설: 한 줄 설치 → `codex` → `/skills`에 `hx-`로 시작하는 스킬이 보이는지 확인. 끝나면 `python3 ~/hynix-kit/tools/clock.py reset`.

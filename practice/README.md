@@ -37,7 +37,7 @@ cd "$W" && git init -q && git add -A && git commit -qm "과제 시작"
 
 1. 설치 (시험 당일과 같은 순서)
    - `~/hynix-kit`가 없으면 한 줄 설치 그대로:
-     `git clone --depth 1 -b hynix-kit https://github.com/sominLy/office-link ~/hynix-kit && bash ~/hynix-kit/install.sh`
+     `git clone --depth 1 -b claude/hynix-kit https://github.com/sominLy/office-link ~/hynix-kit && bash ~/hynix-kit/install.sh`
    - 이미 있으면: `bash ~/hynix-kit/install.sh`
    - 연습은 120분이라 시계를 다시 맞춘다: `python3 ~/hynix-kit/tools/clock.py start --total 120 --force`
 2. 작업 폴더(`$W`)에서 `codex`를 **새로** 시작한다. `/skills`에 `hx-*`가 보이는지 확인한다.
