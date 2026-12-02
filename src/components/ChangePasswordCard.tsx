@@ -40,7 +40,12 @@ export default function ChangePasswordCard() {
     setSaving(true);
     const { error: checkError } = await supabase.auth.signInWithPassword({ email: user.email, password: current });
     if (checkError) {
-      toast.error('지금 비밀번호가 맞지 않아요');
+      // 시도 횟수 제한·네트워크 오류까지 '틀렸다'고 하면 맞는 비밀번호를 계속 다시 치게 된다
+      toast.error(
+        checkError.code === 'invalid_credentials'
+          ? '지금 비밀번호가 맞지 않아요'
+          : '확인하지 못했어요. 잠시 후 다시 시도해 주세요',
+      );
       setSaving(false);
       return;
     }
@@ -55,6 +60,8 @@ export default function ChangePasswordCard() {
             : '비밀번호를 바꾸지 못했어요. 잠시 후 다시 시도해 주세요',
       );
     } else {
+      // 임시 비밀번호 시절에 다른 기기에서 열린 로그인은 끊는다. 지금 기기는 그대로 둔다.
+      await supabase.auth.signOut({ scope: 'others' });
       setCurrent('');
       setNext('');
       setConfirm('');
@@ -75,7 +82,17 @@ export default function ChangePasswordCard() {
       <CardContent>
         <form onSubmit={submit} className="flex flex-col gap-x3">
           {/* 비밀번호 관리자가 어느 계정의 비밀번호인지 알 수 있게 이메일을 같이 둔다 */}
-          <input type="email" name="email" autoComplete="username" value={user?.email ?? ''} readOnly hidden />
+          {/* display:none인 칸은 비밀번호 관리자가 건너뛰는 경우가 있어 화면에서만 숨긴다 */}
+          <input
+            type="email"
+            name="email"
+            autoComplete="username"
+            value={user?.email ?? ''}
+            readOnly
+            tabIndex={-1}
+            aria-hidden="true"
+            className="sr-only"
+          />
           <TextField label="지금 비밀번호" value={current} onValueChange={(d) => setCurrent(d.value)} required>
             <TextFieldInput type="password" autoComplete="current-password" />
           </TextField>
