@@ -21,6 +21,7 @@ import { useOffice } from '@/contexts/OfficeContext';
 import { randomNickname, normalizeNickname } from '@/lib/nickname';
 import RetroSettingsDialog from '@/components/retro/RetroSettingsDialog';
 import MyFeedback from '@/components/feedback/MyFeedback';
+import ChangePasswordCard from '@/components/ChangePasswordCard';
 import { describePrefs, nextDeliveryLabel, readRetroPrefs } from '@/lib/retro';
 
 import { Icon } from '@seed-design/react';
@@ -346,6 +347,8 @@ export default function Profile() {
             </div>
           </CardContent>
         </Card>
+
+        <ChangePasswordCard />
 
         {/* 계정 삭제 */}
         <Card className="border-stroke-critical-weak">
